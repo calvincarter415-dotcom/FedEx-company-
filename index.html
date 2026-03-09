@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Courier Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 450px; text-align: center; }
+        .hidden { display: none; }
+        
+        /* Page 1 Styles */
+        h2 { color: #003366; }
+        label { display: block; text-align: left; margin: 10px 0 5px; font-weight: bold; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        
+        /* Button Styles */
+        .btn { width: 100%; background: #003366; color: white; padding: 15px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #0055aa; }
+
+        /* Page 2 Styles */
+        .success-box { background: #d4edda; color: #155724; padding: 20px; border: 1px solid #c3e6cb; border-radius: 8px; margin-bottom: 20px; }
+        .tracking-id { font-size: 22px; font-weight: bold; color: #003366; border: 2px dashed #003366; padding: 10px; margin: 20px 0; display: block; }
+
+        /* Page 3 Styles */
+        .email-display { font-weight: bold; color: #d32f2f; font-size: 18px; margin: 15px 0; display: block; border: 1px solid #ddd; padding: 10px; border-radius: 5px; background: #fafafa; }
+        .instruction-list { text-align: left; background: #fff8e1; padding: 15px; border-left: 5px solid #ffc107; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h2>Global Courier Portal</h2>
+        <p>Enter details to access the secure grant tracking system.</p>
+        <label>Full Name</label>
+        <input type="text" id="nameInput" placeholder="Enter Name">
+        <label>Age</label>
+        <input type="number" placeholder="Enter Age">
+        <label>Address</label>
+        <input type="text" placeholder="Full Delivery Address">
+        <label>Gmail Address</label>
+        <input type="email" placeholder="example@gmail.com">
+        <button class="btn" onclick="showPage(2)">Verify & Proceed</button>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <div class="success-box">
+            <h1>Congratulations!</h1>
+            <p>You have qualified for the 2026 Corporate Grant Program.</p>
+            <p><strong>Approved Grant: $100,000.00</strong></p>
+        </div>
+        <p>Your unique tracking ID for the grant package is:</p>
+        <span class="tracking-id">GCS-99283-TX</span>
+        <p>Estimated Delivery: <strong>2 Working Days</strong></p>
+        <button class="btn" onclick="showPage(3)">Get Final Instructions</button>
+    </div>
+
+    <div id="page3" class="container hidden">
+        <h2>Final Action Required</h2>
+        <p>To release the funds and complete delivery, you must contact our verification officer immediately.</p>
+        
+        <div class="instruction-list">
+            <strong>Send these details:</strong><br>
+            1. Your Registered Name<br>
+            2. Full Shipping Address<br>
+            3. Tracking ID: GCS-99283-TX
+        </div>
+
+        <p>Official Contact Email:</p>
+        <span class="email-display">calvincarter415@gmail.com</span>
+
+        <p>Please ensure all details are correct to avoid delays.</p>
+        <div style="font-size: 11px; color: #999; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
+            © 2026 Global Courier Services & Grant Division.
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageNumber) {
+            // Hide all pages
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.add('hidden');
+            
+            // Show the selected page
+            document.getElementById('page' + pageNumber).classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
+
